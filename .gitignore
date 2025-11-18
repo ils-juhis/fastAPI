@@ -1,0 +1,5 @@
+__pycache__
+fastAPIEnv
+.DS_Store
+blog.db
+Learning.txt
