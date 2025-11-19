@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, ForeignKey
+from sqlalchemy import Column, Integer, String, ForeignKey, Boolean
 from database.database import Base
 from sqlalchemy.orm import relationship
 
@@ -22,4 +22,5 @@ class User(Base):
   email = Column(String)
   password = Column(String)
 
+  is_active = Column(Boolean, default=True)
   blogs = relationship('Blog', back_populates="creator")

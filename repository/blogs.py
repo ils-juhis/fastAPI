@@ -37,7 +37,7 @@ def update(id,request, db):
   if not blog.first():
       raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Blog with id {id} not found")
 
-  blog.update(request.dict())
+  blog.update(request.model_dump(exclude_unset=True))
   db.commit()
   return 'updated'
 

@@ -31,5 +31,5 @@ def deleteBlog(id: int, db: Session = Depends(get_db)):
 
 
 @router.put('/blog/{id}', status_code=status.HTTP_202_ACCEPTED)
-def update(id:int,request:schemas.Blog, db:Session = Depends(get_db)):
+def update(id:int,request:schemas.UpdateBlog, db:Session = Depends(get_db)):
   return blogs.update(id, request, db)
